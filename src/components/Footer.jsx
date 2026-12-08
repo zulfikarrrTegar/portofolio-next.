@@ -1,7 +1,13 @@
+
 export default function Footer() {
+  const tahun = new Date().getFullYear();
+
   return (
-    <footer className="mt-auto border-t border-gray-200 bg-white px-4 py-5 text-center text-sm text-gray-600">
-      &copy; {new Date().getFullYear()} Zulfikar Tegar Firmansyah. Dibuat dengan Next.js.
+    <footer className="mt-auto bg-utama p-6 text-center text-latar">
+      <p>
+        &copy; {tahun} Zulfikar Tegar Firmansyah.
+        Dibuat dengan Next.js di Kelas Industri UBIG.
+      </p>
     </footer>
   );
 }
