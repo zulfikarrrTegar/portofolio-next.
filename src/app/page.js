@@ -1,20 +1,7 @@
+﻿import Link from "next/link";
 import Hero from "../components/Hero";
-import SkillCard from "../components/SkillCard";
-import Kartu from "../components/Kartu";
-
-
-
-const hobi = [
-  "Mempelajari teknologi dan pemrograman",
-  "Mencoba hal baru di bidang digital",
-  "Mengerjakan project website",
-];
-
-const citaCita = [
-  "Menjadi web developer yang kompeten",
-  "Mengembangkan aplikasi yang bermanfaat",
-  "Terus meningkatkan kemampuan di bidang teknologi",
-];
+import FilterKeahlian from "../components/FilterKeahlian";
+import { proyek } from "../data/proyek";
 
 const skills = [
   { nama: "HTML", level: "Menengah" },
@@ -25,86 +12,75 @@ const skills = [
   { nama: "Laravel", level: "Dasar" },
 ];
 
-const jadwal = [
-  { hari: "Senin", kegiatan: "Mempelajari HTML dan CSS" },
-  { hari: "Selasa", kegiatan: "Latihan JavaScript" },
-  { hari: "Rabu", kegiatan: "Mengerjakan project website" },
-  { hari: "Kamis", kegiatan: "Belajar PHP dan database" },
-  { hari: "Jumat", kegiatan: "Mempelajari Git dan GitHub" },
-  { hari: "Sabtu", kegiatan: "Mengulang materi dan evaluasi" },
-];
-
 export default function Home() {
+  const proyekTerbaru = proyek.slice(0, 3);
+
   return (
-    <>
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10">
-        <Hero
-          nama="Zulfikar Tegar Firmansyah"
-          tagline="Siswa SMK PGRI 3 Malang jurusan Rekayasa Perangkat Lunak (RPL) yang tertarik mempelajari pengembangan website dan teknologi."
-        />
+    <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10">
+      <Hero
+        nama="Zulfikar Tegar Firmansyah"
+        tagline="Siswa SMK PGRI 3 Malang jurusan Rekayasa Perangkat Lunak (RPL) yang tertarik mempelajari pengembangan website dan teknologi."
+      />
 
-        <div className="mt-10 grid gap-6">
-          <Kartu judul="Tentang Saya">
-            <p className="leading-relaxed text-gray-700">
-              Saya merupakan siswa jurusan Rekayasa Perangkat Lunak (RPL) di
-              SMK PGRI 3 Malang. Saya sedang mengembangkan kemampuan dalam
-              membuat website, mempelajari pemrograman, dan membangun project
-              sebagai bagian dari proses belajar.
+      <section className="mt-12">
+        <h2 className="mb-6 text-2xl font-bold text-utama dark:text-sky-200">
+          Keahlian
+        </h2>
+
+        <FilterKeahlian skills={skills} />
+      </section>
+
+      <section className="mt-12">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-2xl font-bold text-utama dark:text-sky-200">
+              Proyek Terbaru
+            </h2>
+            <p className="mt-2 text-gray-600 dark:text-gray-400">
+              Beberapa proyek yang sedang dan telah saya kerjakan.
             </p>
-          </Kartu>
-
-          <div className="grid gap-6 md:grid-cols-2">
-            <Kartu judul="Hobi">
-              <ul className="list-disc space-y-2 pl-5 text-gray-700">
-                {hobi.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </Kartu>
-
-            <Kartu judul="Cita-cita">
-              <ol className="list-decimal space-y-2 pl-5 text-gray-700">
-                {citaCita.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ol>
-            </Kartu>
           </div>
 
-          <Kartu judul="Keahlian">
-            <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
-              {skills.map((skill) => (
-                <SkillCard
-                  key={skill.nama}
-                  nama={skill.nama}
-                  level={skill.level}
-                />
-              ))}
-            </div>
-          </Kartu>
-
-          <Kartu judul="Jadwal Belajar">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left">
-                <thead className="bg-utama text-white">
-                  <tr>
-                    <th className="rounded-tl-lg px-4 py-3">Hari</th>
-                    <th className="rounded-tr-lg px-4 py-3">Kegiatan</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {jadwal.map((item) => (
-                    <tr key={item.hari} className="border-b border-gray-200">
-                      <td className="px-4 py-3 font-medium">{item.hari}</td>
-                      <td className="px-4 py-3">{item.kegiatan}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </Kartu>
+          <Link
+            href="/proyek"
+            className="font-semibold text-aksen hover:underline dark:text-red-300"
+          >
+            Lihat Semua Proyek
+          </Link>
         </div>
-      </main>
-    </>
+
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {proyekTerbaru.map((item) => (
+            <article
+              key={item.slug}
+              className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:border-gray-700 dark:bg-gray-800"
+            >
+              <span className="text-sm font-semibold text-aksen dark:text-red-300">
+                {item.kategori}
+              </span>
+
+              <h3 className="mt-3 text-xl font-bold text-utama dark:text-sky-200">
+                {item.judul}
+              </h3>
+
+              <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+                {item.minggu}
+              </p>
+
+              <p className="mt-3 leading-relaxed text-gray-600 dark:text-gray-300">
+                {item.deskripsi}
+              </p>
+
+              <Link
+                href={`/proyek/${item.slug}`}
+                className="mt-6 inline-block font-semibold text-aksen hover:underline dark:text-red-300"
+              >
+                Lihat Detail
+              </Link>
+            </article>
+          ))}
+        </div>
+      </section>
+    </main>
   );
 }
